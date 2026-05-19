@@ -12,4 +12,10 @@ Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
 
-require __DIR__.'/auth.php';
+//✅ Route ini HANYA bisa diakses jika sudah login
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('employee', \App\Livewire\Employee\EmployeeManager::class)->name('employee.index');
+});
+
+
+require __DIR__ . '/auth.php';
